@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Natal - Allah Hadir untuk Menyelamatkan Keluarga</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- Animate On Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary-red: #B22222;
+            --soft-white: #F9F9F9;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--soft-white);
+            color: #1a1a1a;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .bg-red-classic {
+            background-color: var(--primary-red);
+        }
+
+        .text-red-classic {
+            color: var(--primary-red);
+        }
+
+        /* Opening Cover Styles */
+        #opening-cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 1s ease;
+            background-image: url('https://i.ibb.co.com/LhZVcQmz/IMG-20251222-WA0002.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        #opening-cover.hide {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .hidden-content {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Slideshow Styles */
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 20px;
+        }
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slide {
+            min-width: 100%;
+        }
+
+        .nav-dot.active {
+            background-color: var(--primary-red);
+            width: 24px;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="antialiased hidden-content">
+
+    <!-- Opening Cover Section -->
+    <div id="opening-cover" class="flex items-center justify-center text-center text-white">
+        <div class="absolute inset-0 hero-overlay"></div>
+        <div class="relative z-10 px-6">
+            <h4 class="font-cursive text-3xl md:text-4xl mb-2 text-white/90">Shalom, Terkasih</h4>
+            <p class="uppercase tracking-[0.3em] text-xs mb-8 opacity-80">Anda Diundang Dalam Perayaan</p>
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 tracking-tight">Natal 2025</h1>
+            <p class="text-sm md:text-lg mb-10 italic opacity-90">"Allah Hadir untuk Menyelamatkan Keluarga"</p>
+            
+            <button onclick="openInvitation()" class="group relative inline-flex items-center gap-3 bg-white text-red-classic px-8 py-4 rounded-full font-bold shadow-2xl hover:bg-red-50 transition-all transform hover:scale-105">
+                <i data-lucide="mail-open" class="w-5 h-5"></i>
+                Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="main-nav" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 glass-effect px-6 py-3 rounded-full shadow-2xl flex gap-6 opacity-0 transition-opacity duration-1000">
+        <a href="#home" class="text-red-classic hover:scale-110 transition-transform"><i data-lucide="home"></i></a>
+        <a href="#event" class="text-red-classic hover:scale-110 transition-transform"><i data-lucide="calendar"></i></a>
+        <a href="#gallery" class="text-red-classic hover:scale-110 transition-transform"><i data-lucide="image"></i></a>
+        <a href="#rsvp" class="text-red-classic hover:scale-110 transition-transform"><i data-lucide="mail"></i></a>
+        <a href="#responses" class="text-red-classic hover:scale-110 transition-transform"><i data-lucide="users"></i></a>
+        <button onclick="toggleShareModal()" class="text-red-classic hover:scale-110 transition-transform"><i data-lucide="share-2"></i></button>
+    </nav>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 modal-overlay">
+        <div class="bg-white w-full max-w-md rounded-3xl p-8 shadow-2xl relative">
+            <button onclick="toggleShareModal()" class="absolute top-6 right-6 text-gray-400 hover:text-red-classic transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-red-100 text-red-classic rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="share-2" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">Bagikan Undangan</h3>
+                <p class="text-sm text-gray-500 italic">Kirim pesan personal ke WhatsApp</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">Nama Tamu</label>
+                    <input type="text" id="shareTamuName" placeholder="Contoh: Bpk. Budi" class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-red-600">
+                </div>
+                <button onclick="shareWhatsApp()" class="w-full bg-green-600 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-green-700 transition-all shadow-lg">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                    Kirim via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="relative h-screen flex items-center justify-center text-center text-white overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://i.ibb.co.com/LhZVcQmz/IMG-20251222-WA0002.jpg" alt="Christmas Background" class="w-full h-full object-cover">
+                <div class="absolute inset-0 hero-overlay"></div>
+            </div>
+            <div class="relative z-10 px-4">
+                <h4 class="font-cursive text-3xl md:text-5xl mb-4 text-white/90">Sambut Kelahiran Sang Juru Selamat</h4>
+                <h1 class="text-5xl md:text-8xl font-bold mb-6 tracking-wide">Natal 2025</h1>
+                <div class="max-w-2xl mx-auto border-t border-b border-white/30 py-6">
+                    <h2 class="text-xl md:text-3xl font-light italic mb-2">"Allah Hadir untuk Menyelamatkan Keluarga"</h2>
+                    <p class="text-sm md:text-lg opacity-80 uppercase tracking-widest font-semibold">Matius 1:21-24</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Speaker Section -->
+        <section class="py-20 px-6 bg-white">
+            <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12">
+                <div class="w-64 h-80 relative" data-aos="fade-right">
+                    <div class="absolute -bottom-4 -right-4 w-full h-full border-2 border-red-800 rounded-xl"></div>
+                    <img src="https://i.ibb.co.com/ksN8PN6y/IMG-20251226-222254-024.jpg" alt="Pdt. Galluh Iria Krislumadya" class="relative z-10 w-full h-full object-cover rounded-xl shadow-lg">
+                </div>
+                <div class="text-center md:text-left flex-1" data-aos="fade-left">
+                    <h3 class="text-red-classic font-cursive text-3xl mb-2">Pelayan Firman</h3>
+                    <h2 class="text-4xl font-bold mb-4">Pdt. Galluh Iria Krislumadya S.SI</h2>
+                    <p class="text-gray-600 leading-relaxed italic border-l-4 border-red-700 pl-4">
+                        "Mari kita bersama merayakan kehadiran Allah dalam keluarga kita, membawa pemulihan dan sukacita yang kekal."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Details Section -->
+        <section id="event" class="py-20 bg-red-classic text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-5xl font-bold mb-12" data-aos="fade-up">Waktu & Lokasi</h2>
+                <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    <div class="bg-white/10 backdrop-blur-md p-10 rounded-3xl border border-white/20" data-aos="zoom-in">
+                        <i data-lucide="calendar" class="w-12 h-12 mx-auto mb-6"></i>
+                        <h3 class="text-2xl font-bold mb-2">Sabtu, 10 Januari 2026</h3>
+                        <p class="text-xl opacity-90">18:00 WIB - Selesai</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md p-10 rounded-3xl border border-white/20" data-aos="zoom-in" data-aos-delay="200">
+                        <i data-lucide="map-pin" class="w-12 h-12 mx-auto mb-6"></i>
+                        <h3 class="text-2xl font-bold mb-2">GKJW Simomulyo</h3>
+                        <p class="text-lg opacity-90">Surabaya, Jawa Timur</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slideshow Section -->
+        <section id="gallery" class="py-20 px-6 bg-gray-50 overflow-hidden text-center">
+            <div class="mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-gray-800">Momen Indah</h2>
+                <p class="text-gray-500 mt-2 italic">Kebersamaan dalam kasih Kristus</p>
+            </div>
+            
+            <div class="slider-container shadow-2xl" data-aos="zoom-in">
+                <div class="slides" id="imageSlides">
+                    <div class="slide"><img src="https://i.ibb.co.com/DD7Kpjry/DSC04887.jpg" class="w-full h-[300px] md:h-[500px] object-cover" alt="Momen 1"></div>
+                    <div class="slide"><img src="https://i.ibb.co.com/tTdY9yDr/DSC04886.jpg" class="w-full h-[300px] md:h-[500px] object-cover" alt="Momen 2"></div>
+                    <div class="slide"><img src="https://i.ibb.co.com/SDR8Y3db/IMG-20250501-WA0007.jpg" class="w-full h-[300px] md:h-[500px] object-cover" alt="Momen 3"></div>
+                    <div class="slide"><img src="https://i.ibb.co.com/nqMpvHyt/IMG-20250428-WA0045.jpg" class="w-full h-[300px] md:h-[500px] object-cover" alt="Momen 4"></div>
+                    <div class="slide"><img src="https://i.ibb.co.com/S75CGsz3/IMG-20250428-WA0031.jpg" class="w-full h-[300px] md:h-[500px] object-cover" alt="Momen 5"></div>
+                </div>
+                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2" id="sliderDots"></div>
+            </div>
+        </section>
+
+        <!-- RSVP Form Section -->
+        <section id="rsvp" class="py-20 px-6 bg-white">
+            <div class="max-w-xl mx-auto glass-effect p-10 rounded-[2.5rem] shadow-xl border border-red-100" data-aos="fade-up">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-red-classic">Konfirmasi Kehadiran</h2>
+                </div>
+                <form id="rsvpForm" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Nama Absensi</label>
+                        <input type="text" id="rsvpName" required placeholder="Masukkan Nama" class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-red-600">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Kehadiran</label>
+                        <select id="rsvpStatus" onchange="toggleGuestInput()" class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none">
+                            <option value="Hadir">Hadir</option>
+                            <option value="Tidak Hadir">Tidak Hadir</option>
+                        </select>
+                    </div>
+                    <div id="guestCountBox">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Jumlah Tamu</label>
+                        <input type="number" id="rsvpGuests" min="1" max="10" value="1" class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none">
+                    </div>
+                    <button type="submit" class="w-full bg-red-classic text-white font-bold py-4 rounded-xl shadow-lg hover:brightness-110 transition-all">Kirim Jawaban</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Responses Table Section -->
+        <section id="responses" class="py-20 px-6 bg-gray-50 min-h-[400px]">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-10 text-gray-800">Daftar Kehadiran</h2>
+                <div class="bg-white rounded-3xl shadow-lg overflow-hidden border border-gray-100">
+                    <table class="w-full text-left">
+                        <thead class="bg-red-50 text-red-800 text-xs font-bold uppercase">
+                            <tr>
+                                <th class="px-6 py-4">Nama</th>
+                                <th class="px-6 py-4">Status</th>
+                                <th class="px-6 py-4">Jumlah</th>
+                            </tr>
+                        </thead>
+                        <tbody id="responsesTableBody">
+                            <tr id="emptyMsg">
+                                <td colspan="3" class="px-6 py-10 text-center text-gray-400 italic">Belum ada konfirmasi.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-16 px-6 text-center">
+            <h2 class="font-cursive text-4xl text-red-400 mb-6">Selamat Hari Natal</h2>
+            <p class="text-gray-400 font-semibold tracking-widest uppercase italic text-sm">Keluarga Besar Blok-X</p>
+        </footer>
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        function initAOS() { AOS.init({ duration: 1000, once: true }); }
+        lucide.createIcons();
+
+        function openInvitation() {
+            document.getElementById('opening-cover').classList.add('hide');
+            document.body.classList.remove('hidden-content');
+            document.getElementById('main-nav').classList.remove('opacity-0');
+            initAOS();
+            startSlideshow();
+        }
+
+        // Slideshow
+        let cur = 0;
+        const slides = document.getElementById('imageSlides');
+        const dots = document.getElementById('sliderDots');
+        for(let i=0; i<5; i++){
+            const d = document.createElement('div');
+            d.className = `nav-dot w-2 h-2 rounded-full bg-gray-300 cursor-pointer transition-all`;
+            d.onclick = () => { cur=i; updateSlider(); };
+            dots.appendChild(d);
+        }
+        function updateSlider() {
+            slides.style.transform = `translateX(-${cur * 100}%)`;
+            document.querySelectorAll('.nav-dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+        }
+        function startSlideshow() {
+            updateSlider();
+            setInterval(() => { cur = (cur + 1) % 5; updateSlider(); }, 4000);
+        }
+
+        // RSVP
+        function toggleGuestInput() {
+            document.getElementById('guestCountBox').style.display = document.getElementById('rsvpStatus').value === 'Hadir' ? 'block' : 'none';
+        }
+        const data = [];
+        document.getElementById('rsvpForm').onsubmit = (e) => {
+            e.preventDefault();
+            const name = document.getElementById('rsvpName').value;
+            const status = document.getElementById('rsvpStatus').value;
+            const guest = status === 'Hadir' ? document.getElementById('rsvpGuests').value : '-';
+            data.push({ name, status, guest });
+            const tbody = document.getElementById('responsesTableBody');
+            document.getElementById('emptyMsg').style.display = 'none';
+            tbody.innerHTML = data.map(i => `<tr class="border-b border-gray-50"><td class="px-6 py-4 font-semibold">${i.name}</td><td class="px-6 py-4">${i.status}</td><td class="px-6 py-4">${i.guest}</td></tr>`).join('');
+            e.target.reset();
+            toggleGuestInput();
+            window.location.hash = "#responses";
+        };
+
+        // Share
+        function toggleShareModal() { document.getElementById('shareModal').classList.toggle('hidden'); }
+        function shareWhatsApp() {
+            const n = document.getElementById('shareTamuName').value;
+            const url = window.location.href;
+            if(!n) return alert("Nama tamu wajib diisi");
+            const txt = encodeURIComponent(`Shalom *${n}*,\nKami mengundang Anda merayakan Natal 2025 bersama Keluarga Besar Blok-X.\n\nLink: ${url}`);
+            window.open(`https://wa.me/?text=${txt}`, '_blank');
+        }
+    </script>
+</body>
+</html>
